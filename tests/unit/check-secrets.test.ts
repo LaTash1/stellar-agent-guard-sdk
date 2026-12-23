@@ -15,7 +15,11 @@ describe("secret scanner patterns", () => {
 
   it("detects common token prefixes and private-key markers", () => {
     const matches = findSecretsInText(
-      ["ghp_" + "A".repeat(24), "AKIA" + "A".repeat(16), "-----BEGIN PRIVATE KEY-----"].join(" "),
+      [
+        "ghp_" + "A".repeat(24),
+        "AKIA" + "A".repeat(16),
+        "-----BEGIN " + "PRIVATE KEY" + "-----",
+      ].join(" "),
     );
 
     assert.deepEqual(
